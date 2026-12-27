@@ -47,6 +47,8 @@ async function loadSessions(codexHome = process.env.CODEX_HOME || path.join(os.h
         const meta = record.type === 'session_meta' && record.payload;
         const id = typeof meta?.id === 'string' && sessionId(meta.id);
         if (!id) { skipped++; continue; }
+        // Child threads (including Guardian reviews) are not top-level sessions.
+        if (meta.parent_thread_id || meta.source?.subagent) continue;
         const stat = await handle.stat();
         const item = { id, title: titles.get(id) || 'Untitled session', cwd: typeof meta.cwd === 'string' ? meta.cwd : '', updated: stat.mtimeMs };
         if (!sessions.has(id) || sessions.get(id).updated < item.updated) sessions.set(id, item);

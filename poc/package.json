@@ -2,7 +2,7 @@
   "name": "codex-session-poc",
   "displayName": "Codex Session Reopen PoC",
   "description": "Test reopening an existing Codex session in the editor area.",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "publisher": "localdev",
   "engines": {
     "vscode": "^1.90.0"
